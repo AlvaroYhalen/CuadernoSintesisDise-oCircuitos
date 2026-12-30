@@ -65,10 +65,8 @@ flowchart LR
 
 **Segmentos del display:**
 
-```text
-<img width="1004" height="625" alt="image" src="https://github.com/user-attachments/assets/700d5a94-1612-4915-b82c-7753749499d0" />
+<img width="1004" height="625" alt="image" src="https://github.com/user-attachments/assets/12261011-d465-400a-bff8-99bef19c0d88" />
 
-```
 
 ### ✏️ Ejercicio: H(A,B,C) = Σm(2, 3, 4, 7) con un MUX 4:1
 
