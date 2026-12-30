@@ -329,4 +329,4 @@ Usando el estado 11 como indiferente: **D1 = Q0·X** · **D0 = X'** · **Z = Q1�
 ## 🤖 Declaración de uso de IA
 
 Se utilizó Claude (Anthropic) para sintetizar los contenidos, crear los diagramas y proponer los ejercicios.
-**Verificación realizada por el estudiante:** _(completar)_
+**Verificación realizada por el estudiante:** 
