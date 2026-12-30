@@ -3,186 +3,25 @@
 **Carrera de Computación · Universidad Nacional de Loja · Ciclo 2 · Septiembre 2026 – marzo 2027**
 **Docente:** Luis Sinche Cueva
 
-## 🗂️ Índice
-
-| Unidad | Semana | Tema |
-|---|---|---|
-| 1. Lógica combinacional | [1](#semana-1) | Sistemas numéricos y compuertas |
-| | [2](#semana-2) | Álgebra de Boole y formas canónicas |
-| | [3](#semana-3) | Mapas de Karnaugh y universalidad |
-| | [4](#semana-4) | Circuitos aritméticos |
-| | [5](#semana-5) | Selección y codificación de datos |
-| 2. Lógica secuencial | [7](#semana-7) | Latches y reloj |
-| | [8](#semana-8) | Flip-flops |
-| | [9](#semana-9) | Máquinas de estados |
-| | [10](#semana-10) | Contadores y registros |
-
-> Las semanas 6 y 11 son de repaso y evaluación, por lo que no tienen tema nuevo.
-
-```mermaid
-flowchart LR
-    A["Números y compuertas"] --> B["Boole y Karnaugh"] --> C["Bloques combinacionales"]
-    C --> D["Latches"] --> E["Flip-flops"] --> F["Máquinas de estados"] --> G["Contadores y registros"]
-```
-
----
-
 # Unidad 1 · Lógica combinacional
 
 > **Combinacional:** la salida depende solo de las entradas presentes.
 
-## Semana 1
-
-### Sistemas numéricos, códigos y compuertas
-
-| Sistema / código | Idea clave |
-|---|---|
-| Binario | Base 2 (0 y 1) |
-| Octal | Base 8; cada dígito equivale a 3 bits |
-| Hexadecimal | Base 16 (0–9, A–F); cada dígito equivale a 4 bits |
-| Complemento a 2 | Representa negativos: invertir los bits y sumar 1 |
-| BCD | Cada dígito decimal se escribe con 4 bits |
-| Gray | Entre valores consecutivos cambia un solo bit |
-| ASCII | Código numérico para caracteres |
-
-| A | B | AND | OR | NAND | NOR | XOR | XNOR |
-|---|---|-----|----|------|-----|-----|------|
-| 0 | 0 | 0 | 0 | 1 | 1 | 0 | 1 |
-| 0 | 1 | 0 | 1 | 1 | 0 | 1 | 0 |
-| 1 | 0 | 0 | 1 | 1 | 0 | 1 | 0 |
-| 1 | 1 | 1 | 1 | 0 | 0 | 0 | 1 |
-
-**NOT** invierte la entrada: 0 → 1 y 1 → 0.
-
-### ✏️ Ejercicio: convertir 45
-
-```mermaid
-flowchart LR
-    D["45 decimal"] --> B["101101 binario"]
-    B --> O["101 101 → 55 octal"]
-    B --> H["0010 1101 → 2D hex"]
-    B --> G["111011 Gray"]
-    D --> BCD["0100 0101 BCD"]
-```
-
-**−45 en complemento a 2 (8 bits):** `00101101` → invertir `11010010` → sumar 1 → **`11010011`**
-
----
-
-## Semana 2
-
-### Álgebra de Boole y formas canónicas
-
-| Ley | Expresión |
-|---|---|
-| Identidad | `A + 0 = A` · `A · 1 = A` |
-| Complemento | `A + A' = 1` · `A · A' = 0` |
-| Idempotencia | `A + A = A` · `A · A = A` |
-| Absorción | `A + A·B = A` |
-| Distributiva | `A·(B + C) = A·B + A·C` |
-| De Morgan | `(A·B)' = A' + B'` · `(A+B)' = A'·B'` |
-
-- **Minitérmino:** producto (AND) con todas las variables; vale 1 en una sola fila.
-- **Maxitérmino:** suma (OR) con todas las variables; vale 0 en una sola fila.
-- **Suma de productos (Σm):** se toman las filas donde F = 1.
-- **Producto de sumas (ΠM):** se toman las filas donde F = 0.
-
-```mermaid
-flowchart LR
-    E["Enunciado"] --> T["Tabla de verdad"] --> C["Forma canónica"] --> S["Simplificación"] --> Q["Circuito"]
-```
-
-### ✏️ Ejercicio: simplificar F(A,B,C) = Σm(1, 3, 6, 7)
-
-```text
-F = A'B'C + A'BC + ABC' + ABC
-  = A'C(B' + B) + AB(C' + C)
-  = A'C + AB
-```
-
-```mermaid
-flowchart LR
-    A((A)) --> N["NOT"] --> G1["AND"]
-    C((C)) --> G1
-    A --> G2["AND"]
-    B((B)) --> G2
-    G1 --> O["OR"]
-    G2 --> O
-    O --> F((F))
-```
-
----
-
-## Semana 3
-
-### Mapas de Karnaugh y universalidad
-
-El **mapa K** ordena la tabla de verdad en código Gray para ver qué términos se pueden unir.
-
-- Agrupar unos en bloques de 1, 2, 4, 8… lo más grandes posible.
-- Los bordes del mapa se conectan entre sí.
-- Una **X** (condición indiferente) se usa solo si ayuda a agrandar un grupo.
-- **NAND y NOR son universales:** con una sola de ellas se construye cualquier circuito.
-
-### ✏️ Ejercicio: F = Σm(0, 2, 5, 7, 8, 10) + d(13, 15)
-
-| AB \ CD | 00 | 01 | 11 | 10 |
-|---|---|---|---|---|
-| **00** | 🟦 1 | 0 | 0 | 🟦 1 |
-| **01** | 0 | 🟩 1 | 🟩 1 | 0 |
-| **11** | 0 | 🟩 X | 🟩 X | 0 |
-| **10** | 🟦 1 | 0 | 0 | 🟦 1 |
-
-🟦 cuatro esquinas → `B'D'`  🟩 bloque central → `BD`
-
-**F = B'D' + BD** (es decir, B XNOR D)
-
-Solo con NAND:
-
-```mermaid
-flowchart LR
-    B((B)) --> NB["NAND como NOT"]
-    D((D)) --> ND["NAND como NOT"]
-    NB --> G1["NAND"]
-    ND --> G1
-    B --> G2["NAND"]
-    D --> G2
-    G1 --> G3["NAND"]
-    G2 --> G3
-    G3 --> F((F))
-```
-
----
-
-## Semana 4
-
-### Circuitos aritméticos
-
-| Bloque | Qué hace | Ecuaciones |
-|---|---|---|
-| Semisumador | Suma 2 bits | `S = A ⊕ B` · `C = A·B` |
-| Sumador completo | Suma 2 bits y el acarreo de entrada | `S = A ⊕ B ⊕ Cin` · `Cout = A·B + Cin·(A ⊕ B)` |
-| Sumador paralelo | Encadena sumadores completos | El acarreo se propaga (genera retardo) |
-| Restador | `A − B = A + B' + 1` | Complemento a 2 |
-| Comparador | Indica `A > B`, `A = B` o `A < B` | Compara desde el bit más significativo |
-
-### ✏️ Ejercicio: sumar 1011 + 0110 (11 + 6)
-
-```mermaid
-flowchart RL
-    F0["Bit 0: 1+0<br/>S=1"] -- "C=0" --> F1["Bit 1: 1+1<br/>S=0"]
-    F1 -- "C=1" --> F2["Bit 2: 0+1<br/>S=0"]
-    F2 -- "C=1" --> F3["Bit 3: 1+0<br/>S=0"]
-    F3 -- "C=1" --> C4["Acarreo final = 1"]
-```
-
-**Resultado:** `10001` = 17 ✅
-
----
-
 ## Semana 5
 
 ### Selección y codificación de datos
+
+**Definiciones clave**
+
+- **Bloque funcional:** circuito combinacional ya armado que cumple una tarea específica.
+- **Decodificador:** recibe un número binario y activa una sola salida, la que le corresponde.
+- **Codificador:** hace lo inverso; entrega el número binario de la entrada activada.
+- **Multiplexor (MUX):** elige una de varias entradas y la envía a una única salida.
+- **Demultiplexor (DEMUX):** envía un dato de entrada a una de varias salidas.
+- **Líneas de selección:** bits que indican qué entrada o salida se usa.
+- **Habilitación (enable):** entrada que enciende o apaga todo el bloque.
+- **Activo en bajo:** la señal actúa cuando vale 0.
+- **BCD:** código que representa cada dígito decimal con 4 bits.
 
 | Bloque | Función | Ejemplo cotidiano | Integrado |
 |---|---|---|---|
@@ -210,11 +49,33 @@ flowchart LR
     end
 ```
 
+**Decodificador y codificador: operaciones inversas** (ejemplo con la posición 2)
+
+```mermaid
+flowchart LR
+    N["Número 10"] --> DEC["Decodificador 2 a 4"] --> L["Solo Y2 = 1"]
+    T["Solo I2 = 1"] --> COD["Codificador 4 a 2"] --> M["Número 10"]
+```
+
 **Para recordar:**
 - Un decodificador de `n` entradas tiene `2ⁿ` salidas.
 - El codificador con **prioridad** atiende la entrada de mayor número.
 - **Display:** ánodo común enciende con 0 (74LS47); cátodo común enciende con 1 (74LS48).
 - 74LS138, 74LS148 y 74LS47 usan salidas **activas en bajo**.
+
+**Segmentos del display:**
+
+```text
+     ─ a ─
+    |     |
+    f     b
+    |     |
+     ─ g ─
+    |     |
+    e     c
+    |     |
+     ─ d ─
+```
 
 ### ✏️ Ejercicio: H(A,B,C) = Σm(2, 3, 4, 7) con un MUX 4:1
 
@@ -249,6 +110,17 @@ flowchart LR
 
 La **realimentación** (la salida vuelve a la entrada) permite guardar 1 bit.
 
+**Definiciones clave**
+
+- **Bit:** unidad mínima de información (0 o 1).
+- **Estado:** valor que el circuito tiene guardado en un momento dado (Q).
+- **Biestable:** circuito con dos estados estables; puede guardar 1 bit.
+- **Latch:** biestable que responde al nivel de sus entradas.
+- **Set / Reset:** poner Q en 1 / poner Q en 0.
+- **Estado prohibido:** combinación de entradas que deja a Q y Q' sin ser opuestas.
+- **Señal de reloj:** onda periódica que marca el ritmo del circuito.
+- **Diagrama de tiempos:** gráfico que muestra cómo cambian las señales.
+
 ```mermaid
 flowchart LR
     R((R)) --> N1["NOR"]
@@ -272,6 +144,24 @@ flowchart LR
 - **Tiempos:** establecimiento (dato estable antes), mantenimiento (estable después) y propagación (retardo de la salida).
 - **NE555 astable:** genera el reloj, con `f = 1,44 / ((R1 + 2·R2)·C)`.
 
+**La señal de reloj**
+
+```text
+         |<-- tH -->|<-- tL -->|
+         ┌──────────┐          ┌──────────┐
+CLK ─────┘          └──────────┘          └─────
+         |<------- T (periodo) ------->|
+```
+
+`tH` es el tiempo en alto y `tL` el tiempo en bajo.
+
+**Generador de reloj con NE555**
+
+```mermaid
+flowchart LR
+    RC["R1, R2 y C: fijan los tiempos"] --> T["NE555 astable"] --> CLK["Señal de reloj"] --> L["EN del latch"]
+```
+
 ### ✏️ Ejercicio: seguir un latch D (inicia en Q = 0)
 
 ```text
@@ -292,7 +182,31 @@ Q copia a D mientras EN = 1 (intervalos 2, 3, 6 y 7) y retiene en los demás.
 
 ### Flip-flops disparados por flanco
 
-Un **latch** responde por nivel. Un **flip-flop** cambia solo en el flanco del reloj (subida ↑ o bajada ↓).
+**Definiciones clave**
+
+- **Flip-flop:** biestable que cambia su salida solo en el flanco del reloj.
+- **Flanco:** instante en que el reloj cambia de 0 a 1 (subida ↑) o de 1 a 0 (bajada ↓).
+- **Tabla característica:** indica el próximo estado según las entradas.
+- **Tabla de excitación:** indica qué entradas se necesitan para lograr un cambio de estado.
+- **Entradas síncronas:** actúan junto con el reloj (D, J, K, T).
+- **Entradas asíncronas:** actúan de inmediato (PRE, CLR).
+- **Q y Q⁺:** estado actual y estado siguiente.
+
+**Latch frente a flip-flop D** (misma señal, ambos inician en 0)
+
+```text
+           1     2     3     4     5     6     7     8   
+               ┌───────────┐           ┌───────────┐
+CLK      ──────┘           └───────────┘           └─────
+          ───────────┐           ┌───────────┐
+D                    └───────────┘           └───────────
+               ┌─────┐                 ┌─────┐
+Q latch  ──────┘     └─────────────────┘     └───────────
+               ┌─────────────────────────────────────────
+Q f-f    ──────┘
+```
+
+El latch sigue a D mientras CLK = 1; el flip-flop solo copia D cuando CLK sube.
 
 | Tipo | Ecuación | Comportamiento |
 |---|---|---|
@@ -319,6 +233,18 @@ Un **latch** responde por nivel. Un **flip-flop** cambia solo en el flanco del r
 | Acción | Conmuta | Memoria | Reset | Set | Conmuta |
 | **Q** | **1** | **1** | **0** | **1** | **0** |
 
+**Cronograma** (cada número es un flanco; Q muestra el valor después de él):
+
+```text
+           1     2     3     4     5     6     7     8   
+          ─────┐           ┌───────────
+J              └───────────┘
+          ─────┐     ┌─────┐     ┌─────
+K              └─────┘     └─────┘
+          ───────────┐     ┌─────┐
+Q                    └─────┘     └─────
+```
+
 ---
 
 ## Semana 9
@@ -327,11 +253,48 @@ Un **latch** responde por nivel. Un **flip-flop** cambia solo en el flanco del r
 
 En un circuito **sincrónico** todos los flip-flops comparten el reloj. El **estado** es lo que el circuito recuerda.
 
+**Definiciones clave**
+
+- **Máquina de estados finitos (FSM):** modelo de un circuito con un número limitado de estados.
+- **Transición:** paso de un estado a otro según la entrada.
+- **Diagrama de estados:** dibujo con los estados (círculos) y las transiciones (flechas).
+- **Tabla de estados:** la información del diagrama organizada en filas.
+- **Asignación de estados:** dar un código binario a cada estado.
+- **Ecuaciones de entrada:** expresiones que alimentan a los flip-flops.
+- **Solapamiento:** el final de una secuencia detectada sirve como inicio de otra.
+
+**Estructura general**
+
+```mermaid
+flowchart LR
+    X["Entrada X"] --> C["Lógica combinacional"]
+    C --> FF["Flip-flops (estado)"]
+    CLK["Reloj"] --> FF
+    FF --> C
+    C --> Z["Salida Z"]
+```
+
 | | Moore | Mealy |
 |---|---|---|
 | La salida depende de | El estado | El estado y la entrada |
 | Salida en el diagrama | Dentro del estado | En la flecha |
 | Cantidad de estados | Suele ser mayor | Suele ser menor |
+
+**Ejemplo visual de Moore:** la salida vale 1 si han llegado una cantidad impar de unos.
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    state "Par, Z=0" as P
+    state "Impar, Z=1" as I
+    [*] --> P
+    P --> P : X=0
+    P --> I : X=1
+    I --> I : X=0
+    I --> P : X=1
+```
+
+**Pasos de diseño**
 
 ```mermaid
 flowchart LR
@@ -363,60 +326,6 @@ stateDiagram-v2
 Usando el estado 11 como indiferente: **D1 = Q0·X** · **D0 = X'** · **Z = Q1·X**
 
 **Prueba:** `X = 0 1 1 0 0 1 1 1` → `Z = 0 0 1 0 0 0 1 0` ✅
-
----
-
-## Semana 10
-
-### Contadores y registros de desplazamiento
-
-| Elemento | Idea clave |
-|---|---|
-| Contador asíncrono | Cada flip-flop activa al siguiente; el retardo se acumula |
-| Contador síncrono | Todos usan el mismo reloj; es más rápido y predecible |
-| Módulo N | Recorre N estados (0 a N−1) |
-| Registro | Grupo de flip-flops que guarda varios bits |
-| Registro de desplazamiento | Mueve los bits una posición por pulso |
-
-| Registro | Entrada → Salida |
-|---|---|
-| SISO | Serie → Serie |
-| SIPO | Serie → Paralelo |
-| PISO | Paralelo → Serie |
-| PIPO | Paralelo → Paralelo |
-
-```mermaid
-flowchart LR
-    IN((Dato serie)) --> A["FF D"] --> B["FF D"] --> C["FF D"] --> D["FF D"] --> OUT((Salida serie))
-    CLK((CLK)) -.-> A
-    CLK -.-> B
-    CLK -.-> C
-    CLK -.-> D
-```
-
-### ✏️ Ejercicio: contador síncrono módulo 5 (flip-flops D)
-
-```mermaid
-stateDiagram-v2
-    direction LR
-    000 --> 001
-    001 --> 010
-    010 --> 011
-    011 --> 100
-    100 --> 000
-```
-
-| Q2 Q1 Q0 | Siguiente (D2 D1 D0) |
-|---|---|
-| 000 | 001 |
-| 001 | 010 |
-| 010 | 011 |
-| 011 | 100 |
-| 100 | 000 |
-
-Con 101, 110 y 111 como indiferentes: **D2 = Q1·Q0** · **D1 = Q1 ⊕ Q0** · **D0 = Q2'·Q0'**
-
-Si cae en un estado no usado, regresa solo a la cuenta: 101 → 010, 110 → 010, 111 → 100.
 
 ---
 
