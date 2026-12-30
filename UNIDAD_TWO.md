@@ -137,12 +137,8 @@ flowchart LR
 
 **La señal de reloj**
 
-```text
-         |<-- tH -->|<-- tL -->|
-         ┌──────────┐          ┌──────────┐
-CLK ─────┘          └──────────┘          └─────
-         |<------- T (periodo) ------->|
-```
+<img width="431" height="191" alt="image" src="https://github.com/user-attachments/assets/5825177c-fc70-484a-b710-8f67b94ebff6" />
+
 
 `tH` es el tiempo en alto y `tL` el tiempo en bajo.
 
